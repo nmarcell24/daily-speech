@@ -1,0 +1,177 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  background: #000;
+  color: #fff;
+}
+
+.preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* People expect to see themselves as in a mirror. The recording itself is not mirrored. */
+  transform: scaleX(-1);
+}
+
+.top,
+.bottom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.top {
+  width: 100%;
+  max-width: 27.5rem;
+}
+
+.top > * {
+  width: 100%;
+}
+
+.bottom {
+  width: 100%;
+  max-width: 27.5rem;
+}
+
+/* Seen from the corner of the eye, without looking away from the camera. */
+.frame {
+  position: absolute;
+  inset: 0;
+  border: 0 solid transparent;
+  transition: border-width 0.3s ease-out;
+}
+
+.frame.green,
+.frame.amber,
+.frame.red {
+  border-width: 8px;
+}
+
+.green {
+  --lamp: #1fb673;
+}
+
+.amber {
+  --lamp: #ffb81f;
+}
+
+.red {
+  --lamp: #f0485e;
+}
+
+.frame.green,
+.frame.amber,
+.frame.red {
+  border-color: var(--lamp);
+}
+
+/* Dark enough for white text over any picture. */
+.progress {
+  width: 100%;
+  padding: 0.75rem 1.25rem 2.5rem;
+  border-radius: var(--radius);
+  background: rgb(0 0 0 / 0.6);
+}
+
+.timer {
+  font-size: 3.25rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.hint {
+  min-height: 1.5em;
+  font-weight: 700;
+}
+
+.rail {
+  position: relative;
+  height: 0.5rem;
+  margin-top: 1rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.32);
+}
+
+.passed {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--lamp, #fff);
+}
+
+.lamp {
+  position: absolute;
+  top: 50%;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--lamp, #26302d);
+  transform: translate(-50%, -50%);
+}
+
+.lamp span {
+  position: absolute;
+  top: 1.35rem;
+  left: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+.back {
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.65);
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  font-weight: 700;
+}
+
+.shutter {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  padding: 0;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+  touch-action: manipulation;
+}
+
+.shutter::before {
+  content: "";
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #f2402f;
+  transition: 0.2s ease-out;
+}
+
+.recording::before {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.4rem;
+}
+
+.stage button:focus-visible {
+  outline-color: var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .shutter::before {
+    transition: none;
+  }
+}

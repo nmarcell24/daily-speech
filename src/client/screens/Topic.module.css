@@ -1,0 +1,42 @@
+.count {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.seconds {
+  min-width: 1.15em;
+  font-size: 4.5rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.drain {
+  height: 0.5rem;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.drain div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--signal);
+  transition: width 0.25s linear;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drain div {
+    transition: none;
+  }
+}

@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --bg: #eef3f1;
+  --surface: #ffffff;
+  --ink: #10241f;
+  --ink-soft: #4a5f58;
+  --line: #788c85;
+  --accent: #0b6b52;
+  --on-accent: #ffffff;
+  --signal: #ffd84a;
+  --danger: #a8261c;
+  --radius: 16px;
+  --hairline: #cfdbd6;
+  /* The green table that the topic cards lie on. */
+  --felt: #0b5a46;
+  --on-felt: #eaf6f1;
+  /* The same in dark mode, because paper is always white. */
+  --paper: #ffffff;
+  --paper-ink: #10241f;
+  --rule: #c5d8ee;
+  --margin: #e5485d;
+  --font-ui: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-hand: "Shantell Sans Variable", "Chalkboard SE", "Noteworthy", "Segoe Print", cursive;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1815;
+    --surface: #14251f;
+    --ink: #e6f0ec;
+    --ink-soft: #a3b8b0;
+    --line: #6d837b;
+    --accent: #5fd6b0;
+    --on-accent: #06231a;
+    --danger: #ff9d92;
+    --hairline: #26382f;
+    --felt: #0a4133;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem / 1.5 var(--font-ui);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+/* 16px or more keeps iOS Safari from zooming in on focus. */
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

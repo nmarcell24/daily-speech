@@ -1,0 +1,39 @@
+/* The name of the app, written on a card like the topics. */
+.name {
+  align-self: flex-start;
+  margin: 12svh 0 0.5rem;
+  padding: 0.75rem 1.5rem 0.9rem;
+  border-top: 4px solid var(--margin);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--font-hand);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.input {
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--paper);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.form button {
+  margin-top: 0.75rem;
+}

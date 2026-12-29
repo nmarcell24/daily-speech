@@ -1,0 +1,7 @@
+# Only what the image needs; everything else, including .env, stays out.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!src

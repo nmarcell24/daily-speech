@@ -1,0 +1,43 @@
+.focus {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.detailed {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.focus h2 {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.focus h3 {
+  margin: 0 0 0 0.22em;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.focus mark {
+  margin-left: -0.22em;
+  padding: 0 0.22em;
+  background:
+    linear-gradient(100deg, transparent 0.5%, var(--signal) 1% 98.5%, transparent 99%) 0 58% / 100%
+    80% no-repeat;
+  color: var(--paper-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.focus summary {
+  min-height: 2.75rem;
+  padding: 0.6rem 0;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}

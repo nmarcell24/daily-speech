@@ -1,0 +1,122 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 30rem;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: max(3rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lead {
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.primary,
+.marker,
+.danger,
+.quiet {
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.marker {
+  background: var(--signal);
+  color: var(--paper-ink);
+}
+
+.marker:disabled,
+.primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.quiet {
+  background: transparent;
+  color: var(--accent);
+}
+
+.danger {
+  background: var(--danger);
+  color: var(--bg);
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label.quiet {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Covers its label, so the whole label is tappable and focus stays visible. */
+.hiddenInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+label.quiet:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A whole screen on the green table. */
+.felt {
+  min-height: 100svh;
+  background: var(--felt);
+  color: var(--on-felt);
+}
+
+.felt .quiet,
+.felt .lead {
+  color: inherit;
+}
+
+.felt .error {
+  color: #ffd3cc;
+}
+
+.felt :focus-visible,
+.felt label.quiet:focus-within {
+  outline-color: var(--signal);
+}

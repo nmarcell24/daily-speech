@@ -1,0 +1,116 @@
+/* A ruled index card. It stays white in dark mode too, like paper under a lamp. */
+.card {
+  --row: 2.25rem;
+  --top: 3.25rem;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--margin), var(--margin)) 0 var(--top) / 100% 2px no-repeat,
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--rule) 0 var(--row)) 0
+    calc(var(--top) + 2px) / 100% 100% no-repeat,
+    var(--paper);
+  box-shadow:
+    0 2px 0 rgb(0 0 0 / 0.12),
+    0 14px 28px rgb(0 0 0 / 0.22);
+  color: var(--paper-ink);
+  text-align: left;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--top);
+  color: #4a5f58;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.text {
+  margin: 0;
+  padding: 0.25rem 0 var(--row);
+  font-family: var(--font-hand);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: var(--row);
+  overflow-wrap: break-word;
+}
+
+.mark {
+  display: block;
+  color: #0b6b52;
+  font-family: var(--font-hand);
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: calc(4 * var(--row));
+  text-align: center;
+}
+
+.deck {
+  position: relative;
+  display: block;
+  height: 14.25rem;
+}
+
+.deck > * {
+  position: absolute;
+  inset: 0;
+}
+
+.under {
+  border-radius: 10px;
+  background: #f6e9a6;
+  transform: rotate(4deg) translate(5px, 5px);
+}
+
+.under + .under {
+  background: #f3cfd3;
+  transform: rotate(-3.5deg) translate(-4px, 6px);
+}
+
+.scene {
+  perspective: 70rem;
+}
+
+/* Both sides share one grid cell, so the card grows with a long topic. */
+.turning {
+  display: grid;
+  min-height: 17.5rem;
+  transform: rotate(-1deg);
+  transform-style: preserve-3d;
+  animation: turn 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.turning > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(-1deg) rotateY(-180deg);
+  }
+}
+
+.strip {
+  padding: 0.6rem 1rem 0.7rem;
+  border-top: 3px solid var(--margin);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turning {
+    animation: none;
+  }
+}
