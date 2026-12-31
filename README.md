@@ -29,6 +29,7 @@ A `.env` titkokat tartalmaz, ezért nincs a gitben. Ne töltsd fel, és ne küld
 | `npm run typecheck` | Típusellenőrzés |
 | `npm run lint` | Kódstílus |
 | `npm run eval` | Mérés valódi videókon. **Pénzbe kerül.** |
+| `npm run deploy` | Feltöltés a GitHubra, majd kitelepítés a Fly.io-ra |
 
 A `test:e2e` első futtatása előtt egyszer le kell tölteni a böngészőket: `npx playwright install chromium webkit`
 
@@ -43,7 +44,7 @@ A `test:e2e` első futtatása előtt egyszer le kell tölteni a böngészőket: 
 Az alkalmazás a Fly.io-n fut. Új gépen telepíteni kell a `flyctl` programot, és be kell lépni: `fly auth login`
 
 ```
-fly deploy --ha=false --remote-only
+npm run deploy
 ```
 
-A feltöltés a GitHubra nem frissíti az éles oldalt, azt mindig ez a parancs teszi.
+Ez feltölti a `main` ág commitjait a GitHubra, majd kitelepíti ugyanazt a változatot a Fly.io-ra. Csak a `main` ágról indul el, és csak akkor, ha minden változtatás commitolva van. A sima `git push` nem frissíti az éles oldalt.

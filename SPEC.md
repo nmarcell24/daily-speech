@@ -166,7 +166,7 @@ Egységtesztek:      npm test
 Lefedettség:        npm test -- --coverage
 Végponttól végpontig: npm run test:e2e
 Pontszám-stabilitás: npm run eval -- --runs 5     (valódi, fizetős API-hívások)
-Kitelepítés:        fly deploy
+Kitelepítés:        npm run deploy                (GitHub-feltöltés, majd Fly.io)
 ```
 
 ## Project Structure
