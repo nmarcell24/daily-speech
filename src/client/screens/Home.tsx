@@ -25,12 +25,11 @@ function latestText({ status, scores, canRetry }: AttemptSummary): string | null
 type Props = {
   onStart: () => void;
   onOpen: (id: string) => void;
-  onHistory: () => void;
   onLogout: () => void;
   onLoginNeeded: () => void;
 };
 
-export function Home({ onStart, onOpen, onHistory, onLogout, onLoginNeeded }: Props) {
+export function Home({ onStart, onOpen, onLogout, onLoginNeeded }: Props) {
   useGreenBrowserBar();
   const [error, setError] = useState("");
 
@@ -90,9 +89,6 @@ export function Home({ onStart, onOpen, onHistory, onLogout, onLoginNeeded }: Pr
               {text}
             </button>
           )}
-          <button type="button" className={ui.quiet} onClick={onHistory}>
-            Előzmények
-          </button>
           <button type="button" className={ui.quiet} onClick={leave}>
             Kilépek
           </button>

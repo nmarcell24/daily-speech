@@ -218,6 +218,7 @@ A 24 órás törlés (`cleanup.ts`) az 5. feladattal már elkészült, hogy pró
   - [ ] Az automatikus WCAG 2.2 AA-ellenőrzés egyik képernyőn sem talál hibát.
   - [ ] 360 képpont szélességen nincs vízszintes görgetés, világos és sötét módban sem.
   - [x] A képernyők megjelenése kap egy polírozást (a tulajdonos kérése, 2026-12-28): témakártya, időjelző lámpák, szövegkiemelő.
+  - [x] Alsó menü a fő oldalakon, új Szempontok oldallal (a tulajdonos kérése, 2026-12-31).
 - **Ellenőrzés:** `npm run test:e2e -- a11y`; kézi próba VoiceOverrel
 - **Függ ettől:** 16
 - **Fájlok:** `e2e/a11y.spec.ts`, az érintett stílusfájlok

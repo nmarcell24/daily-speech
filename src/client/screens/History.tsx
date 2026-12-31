@@ -152,9 +152,9 @@ export function HistoryList({ attempts, onOpen }: ListProps) {
   );
 }
 
-type Props = { onOpen: (id: string) => void; onBack: () => void; onLoginNeeded: () => void };
+type Props = { onOpen: (id: string) => void; onLoginNeeded: () => void };
 
-export function History({ onOpen, onBack, onLoginNeeded }: Props) {
+export function History({ onOpen, onLoginNeeded }: Props) {
   const [attempts, setAttempts] = useState<AttemptSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [round, setRound] = useState(0);
@@ -192,9 +192,6 @@ export function History({ onOpen, onBack, onLoginNeeded }: Props) {
           </button>
         </>
       )}
-      <button type="button" className={ui.quiet} onClick={onBack}>
-        Vissza
-      </button>
     </main>
   );
 }

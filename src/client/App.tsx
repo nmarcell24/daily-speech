@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Topic } from "../shared/schemas.ts";
+import { type Tab, WithMenu } from "./components/Menu.tsx";
 import { hasSession } from "./lib/api.ts";
 import type { Clip } from "./lib/clip.ts";
 import { Attempt } from "./screens/Attempt.tsx";
@@ -8,11 +9,11 @@ import { Home } from "./screens/Home.tsx";
 import { Login } from "./screens/Login.tsx";
 import { RecordScreen } from "./screens/Record.tsx";
 import { Review } from "./screens/Review.tsx";
+import { Rubric } from "./screens/Rubric.tsx";
 import { TopicScreen } from "./screens/Topic.tsx";
 import ui from "./ui.module.css";
 
-type View =
-  "loading" | "offline" | "login" | "home" | "topic" | "record" | "review" | "attempt" | "history";
+type View = Tab | "loading" | "offline" | "login" | "topic" | "record" | "review" | "attempt";
 
 export function App() {
   const [view, setView] = useState<View>("loading");
@@ -42,6 +43,11 @@ export function App() {
   function drop(next: View) {
     setClip(null);
     setView(next);
+  }
+
+  function openTab(tab: Tab) {
+    setView(tab);
+    window.scrollTo(0, 0);
   }
 
   function openAttempt(id: string, listed = false) {
@@ -102,21 +108,26 @@ export function App() {
       );
     case "history":
       return (
-        <History
-          onOpen={(id) => openAttempt(id, true)}
-          onBack={() => setView("home")}
-          onLoginNeeded={showLogin}
-        />
+        <WithMenu current="history" onSelect={openTab}>
+          <History onOpen={(id) => openAttempt(id, true)} onLoginNeeded={showLogin} />
+        </WithMenu>
+      );
+    case "rubric":
+      return (
+        <WithMenu current="rubric" onSelect={openTab}>
+          <Rubric />
+        </WithMenu>
       );
     case "home":
       return (
-        <Home
-          onStart={() => setView("topic")}
-          onOpen={openAttempt}
-          onHistory={() => setView("history")}
-          onLoginNeeded={showLogin}
-          onLogout={() => drop("login")}
-        />
+        <WithMenu current="home" onSelect={openTab}>
+          <Home
+            onStart={() => setView("topic")}
+            onOpen={openAttempt}
+            onLoginNeeded={showLogin}
+            onLogout={() => drop("login")}
+          />
+        </WithMenu>
       );
     default:
       return <main className={ui.screen} aria-busy="true" />;

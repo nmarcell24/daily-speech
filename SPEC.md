@@ -31,6 +31,8 @@ Mobilra tervezett webalkalmazás, amellyel a felhasználó naponta 1–2 perces 
 6. **Eredmény.** Összpontszám és változás az előzőhöz képest, a három terület lenyitható sávja a szempontokkal, értékelés, fókuszterület, átirat.
 7. **Előzmények.** Pontszámgrafikon és a korábbi próbálkozások listája.
 
+**Alsó menü** (a tulajdonos kérése, 2026-12-31): Főoldal, Előzmények és Szempontok. A Szempontok oldal a pontozás 12 szempontját és szintleírásait mutatja. A menü a témától az eredményig nem látszik, hogy egy félrenyomás ne vihesse el a felvételt.
+
 ### Követelmények
 
 **Téma**
@@ -172,7 +174,7 @@ Kitelepítés:        fly deploy
 ```
 src/
   client/            React-alkalmazás
-    screens/         Home, Topic, Record, Review, Result, History, Login
+    screens/         Home, Topic, Record, Review, Result, History, Rubric, Login
     components/      Közös felületi elemek
     lib/             Felvétel, feltöltés, API-kliens
   server/

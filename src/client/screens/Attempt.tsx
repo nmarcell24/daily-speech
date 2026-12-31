@@ -96,7 +96,7 @@ export function Attempt({ id, onDone, onLoginNeeded }: Props) {
     <main className={ui.screen}>
       <h1 className={ui.title}>Elemzem a videódat</h1>
       <p className={ui.lead}>
-        Ez általában egy-két perc. Közben bezárhatod az oldalt, az eredményt a kezdőlapon találod.
+        Ez általában egy-két perc. Közben bezárhatod az oldalt, az eredményt a főoldalon találod.
       </p>
       <progress className={styles.progress} aria-label="Elemzés folyamatban" />
       <p role="status">{offline && "Most nincs kapcsolat. Amint visszajön, folytatom."}</p>
